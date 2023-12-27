@@ -7,12 +7,12 @@ Java program that models the operations of a printing house, considering various
 
 - [X] Creation of all the different types of editions
   - [X] Creation of all the different types of paper
-  - [ ] Creation of different types of printing machines
-  - [ ] Creation of min and max number of pages for each machine
+  - [x] Creation of different types of printing machines
+  - [x] Creation of min and max number of pages for each machine
 
 - [X] Create Employees, Press Operators and Managers 
   - [X] Create a printing machine
-  - [ ] Create the logic for calculating all the salary
+  - [X] Create the logic for calculating all the salary
         
 -[ ] Create revenue and cost reports
   -[ ] Create a report for the revenue

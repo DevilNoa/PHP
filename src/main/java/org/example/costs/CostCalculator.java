@@ -1,52 +1,55 @@
 package org.example.costs;
 
+
+import org.example.editions.Book;
 import org.example.editions.Edition;
+import org.example.editions.Newspaper;
+import org.example.editions.Poster;
+import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
 
 public class CostCalculator {
-    public double calculateEditionCost(Edition edition) {
-        Paper paper = edition.getPaper();
-        int numberOfPages = edition.getNumberOfPages();
-        int sizeOfPage = paper.getPaperSize();
-
-        CalculatePaperCost paperCostCalculator = new CalculatePaperCost();
-        double paperCost = paperCostCalculator.calculatePaperCost(paper.getType(), sizeOfPage) * numberOfPages;
-
-
-        return paperCost;
+    public double calculateCost(Edition edition) {
+        return edition.calculateCost();
     }
 
-    public double calculateBookCost(Edition Book) {
-        Paper paper = Book.getPaper();
-        int numberOfPages = Book.getNumberOfPages();
-        int sizeOfPage = paper.getPaperSize();
+    public double calculatePosterCost(Poster poster) {
+        Paper paper = poster.getPaper();
+        int numberOfPages = poster.getNumberOfPages();
+        PrintingMachine printingMachine = poster.getPrintingMachine();
 
         CalculatePaperCost paperCostCalculator = new CalculatePaperCost();
-        double paperCost = paperCostCalculator.calculatePaperCost(paper.getType(), sizeOfPage) * numberOfPages;
+        double paperCost = paperCostCalculator.calculatePaperCost(paper, numberOfPages, printingMachine);
+        double additionalCost = calculateAdditionalCost(paper);
 
-        return paperCost;
+        return paperCost + additionalCost;
     }
 
-    public double calculateNewspaperCost(Edition Newspaper) {
-        Paper paper = Newspaper.getPaper();
-        int numberOfPages = Newspaper.getNumberOfPages();
-        int sizeOfPage = paper.getPaperSize();
+    public double calculateBookCost(Book book) {
+        Paper paper = book.getPaper();
+        int numberOfPages = book.getNumberOfPages();
+        PrintingMachine printingMachine = book.getPrintingMachine();
 
         CalculatePaperCost paperCostCalculator = new CalculatePaperCost();
-        double paperCost = paperCostCalculator.calculatePaperCost(paper.getType(), sizeOfPage) * numberOfPages;
 
-        return paperCost;
+        return paperCostCalculator.calculatePaperCost(paper, numberOfPages, printingMachine);
     }
 
-    public double calculatePosterCost(Edition Poster) {
-        Paper paper = Poster.getPaper();
-        int numberOfPages = Poster.getNumberOfPages();
-        int paperSize = Poster.getPaperSize();
+    public double calculateNewspaperCost(Newspaper newspaper) {
+        Paper paper = newspaper.getPaper();
+        int numberOfPages = newspaper.getNumberOfPages();
+        PrintingMachine printingMachine = newspaper.getPrintingMachine();
+
         CalculatePaperCost paperCostCalculator = new CalculatePaperCost();
-        double paperCost = paperCostCalculator.calculatePaperCost(paper.getType(), paperSize) * numberOfPages;
-
-        return paperCost;
-
+        return paperCostCalculator.calculatePaperCost(paper, numberOfPages, printingMachine);
     }
 
+    private double calculateAdditionalCost(Paper paper) {
+        double additionalCost = 0;
+        if (paper.isColored()) {
+            additionalCost += 1.5;
+        }
+        return additionalCost;
+
+    }
 }

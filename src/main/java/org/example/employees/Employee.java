@@ -6,9 +6,9 @@ import java.util.List;
 
 public abstract class Employee {
     private final String type;
-    private final int basePay;
+    private final double basePay;
 
-    public Employee(String type, int basePay) {
+    public Employee(String type, double basePay) {
         this.type = type;
         this.basePay = basePay;
     }
@@ -17,15 +17,9 @@ public abstract class Employee {
         return type;
     }
 
-    public int getBasePay() {
+    public double getBasePay() {
         return basePay;
     }
 
-    public int calculateSalary() {
-        return basePay;
-    }
-
-    public int calculateSalary(List<Revenue> revenues) {
-        return basePay;
-    }
+    public abstract double calculateSalary(List<Revenue> revenues);
 }

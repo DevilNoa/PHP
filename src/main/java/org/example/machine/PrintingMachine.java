@@ -7,59 +7,48 @@ public class PrintingMachine {
     private int maxSheets;
     private boolean isColorPrinting;
     private int paperPerMinute;
-
     private int remainingSheets;
+    private int maxPagesPerMinute;
+    private int maxPaperLoad;
+    private double printingPrice;
 
-    public PrintingMachine(int maxSheets, boolean isColorPrinting, int paperPerMinute, int remeiningSheets) {
-        this.maxSheets = maxSheets;
+    public PrintingMachine(boolean isColorPrinting, int maxPagesPerMinute, int maxPaperLoad, double printingPrice) {
         this.isColorPrinting = isColorPrinting;
-        this.paperPerMinute = paperPerMinute;
-        this.remainingSheets = remeiningSheets;
-    }
-
-    public int getMaxSheets() {
-        return maxSheets;
-    }
-
-    public void setMaxSheets(int maxSheets) {
-        this.maxSheets = maxSheets;
+        this.maxPagesPerMinute = maxPagesPerMinute;
+        this.maxPaperLoad = maxPaperLoad;
+        this.remainingSheets = maxPaperLoad;
+        this.printingPrice = printingPrice;
     }
 
     public boolean isColorPrinting() {
         return isColorPrinting;
     }
 
-    public void setColorPrinting(boolean colorPrinting) {
-        isColorPrinting = colorPrinting;
+    public int getMaxPagesPerMinute() {
+        return maxPagesPerMinute;
     }
 
-    public int getPaperPerMinute() {
-        return paperPerMinute;
-    }
-
-    public void setPaperPerMinute(int paperPerMinute) {
-        this.paperPerMinute = paperPerMinute;
+    public int getMaxPaperLoad() {
+        return maxPaperLoad;
     }
 
     public int getRemainingSheets() {
         return remainingSheets;
     }
 
-    public void setRemainingSheets(int remainingSheets) {
-        this.remainingSheets = remainingSheets;
+    public double getPrintingPrice() {
+        return printingPrice;
     }
 
     public void loadPaper(Paper paper, int sheets) throws PrintingException {
-        if (sheets <= 0 || sheets > maxSheets) {
+        if (sheets <= 0 || sheets > maxPaperLoad) {
             throw new PrintingException("Invalid number of sheets loaded.");
         }
 
-        // Check if the loaded paper matches the color printing capability
         if (isColorPrinting && !paper.getType().equalsIgnoreCase("Color")) {
             throw new PrintingException("The machine is configured for color printing. Use color paper.");
         }
 
-        // Check if there are enough sheets in the machine
         if (sheets > remainingSheets) {
             throw new PrintingException("Not enough space in the machine for the loaded sheets.");
         }
@@ -72,7 +61,6 @@ public class PrintingMachine {
             throw new PrintingException("Invalid number of pages to print.");
         }
 
-        // Simulate printing by consuming sheets
         int sheetsNeeded = numberOfPages / 2; // Assuming 2 pages per sheet
         if (sheetsNeeded > remainingSheets) {
             throw new PrintingException("Not enough paper to print the document.");
@@ -82,7 +70,6 @@ public class PrintingMachine {
     }
 
     public void refillPaper() {
-        // Refill the paper to the maximum capacity
-        remainingSheets = maxSheets;
+        remainingSheets = maxPaperLoad;
     }
 }

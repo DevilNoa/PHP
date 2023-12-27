@@ -5,13 +5,12 @@ import org.example.costs.Revenue;
 import java.util.List;
 
 public class PressOperator extends Employee {
-    public PressOperator(String type, int basePay) {
+    public PressOperator(String type, double basePay) {
         super(type, basePay);
     }
 
     @Override
-    public int calculateSalary(List<Revenue> revenues) {
-
-        return super.calculateSalary(revenues);
+    public double calculateSalary(List<Revenue> revenues) {
+        return getBasePay();
     }
 }

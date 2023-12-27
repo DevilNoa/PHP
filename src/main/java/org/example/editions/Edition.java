@@ -1,5 +1,7 @@
 package org.example.editions;
 
+import org.example.costs.CostCalculator;
+import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
 
 public class Edition {
@@ -7,6 +9,8 @@ public class Edition {
     private int numberOfPages;
     private int paperSize;
     private Paper paper;
+
+
 
     public Edition(String title, int numberOfPages, int sizeOfPages, Paper paper) {
         this.title = title;
@@ -41,5 +45,10 @@ public class Edition {
 
     public Paper getPaper() {
         return paper;
+    }
+
+    public double calculateCost(){
+        CostCalculator costCalculator = new CostCalculator();
+        return costCalculator.calculateCost(this);
     }
 }

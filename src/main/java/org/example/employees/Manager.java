@@ -4,20 +4,20 @@ import org.example.costs.Revenue;
 
 import java.util.List;
 
-import static org.example.Main.calculateRevenue;
+import static org.example.costs.Revenue.calculateRevenue;
 
 public class Manager extends Employee {
 
-    private final int percentageOnBasicPay;
+    private final double percentageOnBasicPay;
     private final int revenueThreshold;
 
-    public Manager(String type, int basePay, int percentageOnBasicPay, int revenueThreshold) {
+    public Manager(String type, double basePay, double percentageOnBasicPay, int revenueThreshold) {
         super(type, basePay);
         this.percentageOnBasicPay = percentageOnBasicPay;
         this.revenueThreshold = revenueThreshold;
     }
 
-    public int getPercentageOnBasicPay() {
+    public double getPercentageOnBasicPay() {
         return percentageOnBasicPay;
     }
 
@@ -26,11 +26,15 @@ public class Manager extends Employee {
     }
 
     @Override
-    public int calculateSalary(List<Revenue> revenues) {
-        int currentRevenue = calculateRevenue(revenues);
-        if (currentRevenue > revenueThreshold) {
-            return super.calculateSalary() + (super.calculateSalary() * percentageOnBasicPay / 100);
+    public double calculateSalary(List<Revenue> revenues) {
+        double currentRevenue = calculateRevenue(revenues);
+//        System.out.println("Current Revenue: " + currentRevenue);
+//        System.out.println("Revenue Threshold: " + getRevenueThreshold());
+        if (currentRevenue > getRevenueThreshold()) {
+            double additionalPay = getBasePay() * getPercentageOnBasicPay() / 100;
+//            System.out.println("Additional Pay: " + additionalPay);
+            return getBasePay() + additionalPay;
         }
-        return super.calculateSalary();
+        return getBasePay();
     }
 }

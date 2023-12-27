@@ -1,45 +1,55 @@
 package org.example.costs;
 
+
+import org.example.machine.PrintingMachine;
+import org.example.paper.Paper;
+
 public class CalculatePaperCost {
-    public double calculatePaperCost(String paperType, int paperSize) {
-        double baseCost = getBasePrice(paperType);
-        double sizeMultiplier = getSizeMultiplier(paperSize);
-        return baseCost * sizeMultiplier;
+    public double calculatePaperCost(Paper paper, int numberOfPages, PrintingMachine printingMachine) {
+        double baseCost = getBasePrice(paper.getType());
+        double sizeMultiplier = getSizeMultiplier(paper.getPaperSize());
+        double printingMultiplier = getPrintingMachineMultiplier(printingMachine);
+        return baseCost * sizeMultiplier * printingMultiplier * numberOfPages;
     }
 
     private double getBasePrice(String paperType) {
-        switch (paperType) {
-            case "plain":
+        return switch (paperType) {
+            case "plain" -> {
                 System.out.println("Paper Type: Plain");
-                return 0.05;
-            case "glossy":
+                yield 0.05;
+            }
+            case "glossy" -> {
                 System.out.println("Paper Type: Glossy");
-                return 0.10;
-            case "newspaper":
+                yield 0.10;
+            }
+            case "newspaper" -> {
                 System.out.println("Paper Type: Newspaper");
-                return 0.01;
-            default:
+                yield 0.01;
+            }
+            default -> {
                 System.out.println("Paper Type: Unknown");
-                return 0.0;
-        }
+                throw new IllegalArgumentException("Unknown paper type");
+            }
+        };
     }
-
 
     private double getSizeMultiplier(int sizeOfPages) {
-        switch (sizeOfPages) {
-            case 1: // A1
-                return 1.5;
-            case 2: // A2
-                return 1.2;
-            case 3: // A3
-                return 1.0;
-            case 4: // A4
-                return 0.8;
-            case 5: // A5
-                return 0.5;
-            default:
-                return 0.0;
-        }
+        return switch (sizeOfPages) {
+            case 1 -> // A1
+                    1.5;
+            case 2 -> // A2
+                    1.2;
+            case 3 -> // A3
+                    1.0;
+            case 4 -> // A4
+                    0.8;
+            case 5 -> // A5
+                    0.5;
+            default -> 0.0;
+        };
     }
 
+    private double getPrintingMachineMultiplier(PrintingMachine printingMachine) {
+        return printingMachine.getPrintingPrice();
+    }
 }
