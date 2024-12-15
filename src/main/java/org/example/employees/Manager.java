@@ -28,11 +28,8 @@ public class Manager extends Employee {
     @Override
     public double calculateSalary(List<Revenue> revenues) {
         double currentRevenue = calculateRevenue(revenues);
-//        System.out.println("Current Revenue: " + currentRevenue);
-//        System.out.println("Revenue Threshold: " + getRevenueThreshold());
         if (currentRevenue > getRevenueThreshold()) {
             double additionalPay = getBasePay() * getPercentageOnBasicPay() / 100;
-//            System.out.println("Additional Pay: " + additionalPay);
             return getBasePay() + additionalPay;
         }
         return getBasePay();

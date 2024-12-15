@@ -1,6 +1,6 @@
 package org.example.costs;
 
-
+import org.example.discount.DiscountCalculator;
 import org.example.editions.Book;
 import org.example.editions.Edition;
 import org.example.editions.Newspaper;
@@ -9,6 +9,8 @@ import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
 
 public class CostCalculator {
+    private final DiscountCalculator discountCalculator = new DiscountCalculator();
+
     public double calculateCost(Edition edition) {
         return edition.calculateCost();
     }
@@ -21,8 +23,9 @@ public class CostCalculator {
         CalculatePaperCost paperCostCalculator = new CalculatePaperCost();
         double paperCost = paperCostCalculator.calculatePaperCost(paper, numberOfPages, printingMachine);
         double additionalCost = calculateAdditionalCost(paper);
+        double baseCost = paperCost + additionalCost;
 
-        return paperCost + additionalCost;
+        return discountCalculator.applyDiscount(baseCost, poster);
     }
 
     public double calculateBookCost(Book book) {
@@ -31,8 +34,9 @@ public class CostCalculator {
         PrintingMachine printingMachine = book.getPrintingMachine();
 
         CalculatePaperCost paperCostCalculator = new CalculatePaperCost();
+        double baseCost = paperCostCalculator.calculatePaperCost(paper, numberOfPages, printingMachine);
 
-        return paperCostCalculator.calculatePaperCost(paper, numberOfPages, printingMachine);
+        return discountCalculator.applyDiscount(baseCost, book);
     }
 
     public double calculateNewspaperCost(Newspaper newspaper) {
@@ -41,7 +45,9 @@ public class CostCalculator {
         PrintingMachine printingMachine = newspaper.getPrintingMachine();
 
         CalculatePaperCost paperCostCalculator = new CalculatePaperCost();
-        return paperCostCalculator.calculatePaperCost(paper, numberOfPages, printingMachine);
+        double baseCost = paperCostCalculator.calculatePaperCost(paper, numberOfPages, printingMachine);
+
+        return discountCalculator.applyDiscount(baseCost, newspaper);
     }
 
     private double calculateAdditionalCost(Paper paper) {
@@ -50,6 +56,5 @@ public class CostCalculator {
             additionalCost += 1.5;
         }
         return additionalCost;
-
     }
 }
