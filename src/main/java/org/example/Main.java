@@ -2,17 +2,17 @@ package org.example;
 
 import org.example.costs.CostCalculator;
 import org.example.costs.Revenue;
+import org.example.costs.SalaryCalculation;
 import org.example.editions.Book;
 import org.example.editions.Newspaper;
 import org.example.editions.Poster;
+import org.example.employees.Employee;
 import org.example.employees.Manager;
 import org.example.employees.PressOperator;
 import org.example.exeotions.PrintReport;
 import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
 
-import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
 
@@ -20,25 +20,24 @@ public class Main {
     public static void main(String[] args) throws IOException {
         double profitMargin = 5.2;
 
-        PressOperator pressOperator1 = new PressOperator("Go6o lo6o", 1000);
-        Manager manager1 = new Manager("Go6o lo6o 6efa", 1000, 15, 50);
+        PressOperator pressOperator1 = new PressOperator("Press Operator", 1000);
+        Manager manager1 = new Manager("Manager", 1000, 15, 50);
 
         CostCalculator costCalculator = new CostCalculator();
 
         PrintingMachine colorPrintingMachine = new PrintingMachine(true, 50, 500, 1);
         PrintingMachine bwPrintingMachine = new PrintingMachine(false, 30, 300, 2);
 
-
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
 
         System.out.println("poster");
         // mock poster calculation
-        Paper posterPaper = new Paper("plain", 3, 3, true);
+        Paper posterPaper = new Paper("plain", 3, true);
         List<Poster> posters = List.of(
-                new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine),
-                new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine),
-                new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine),
-                new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine)
+                new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine, 10.0),
+                new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine, 10.0),
+                new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine, 10.0),
+                new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine, 10.0)
         );
         double totalPosterRevenue = 0;
         double totalPosterCost = 0;
@@ -55,12 +54,12 @@ public class Main {
 
         System.out.println("book");
         //mock book calculation
-        Paper bookPaper = new Paper("glossy", 2, 278, true);
+        Paper bookPaper = new Paper("glossy", 2, true);
         List<Book> books = List.of(
-                new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine),
-                new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine),
-                new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine),
-                new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine)
+                new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine, 15.0),
+                new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine, 15.0),
+                new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine, 15.0),
+                new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine, 15.0)
         );
 
         double totalBookRevenue = 0;
@@ -78,12 +77,12 @@ public class Main {
 
         System.out.println("newspaper");
         //mock newspaper calculation
-        Paper newspaperPaper = new Paper("newspaper", 2, 3, true);
+        Paper newspaperPaper = new Paper("newspaper", 2, true);
         List<Newspaper> newspapers = List.of(
-                new Newspaper("Awsome Newspaper", "2023-12-12", (60 * 335), 3, newspaperPaper, bwPrintingMachine),
-                new Newspaper("Awsome Newspaper", "2023-12-12", (60 * 335), 3, newspaperPaper, bwPrintingMachine),
-                new Newspaper("Awsome Newspaper", "2023-12-12", (60 * 335), 3, newspaperPaper, bwPrintingMachine),
-                new Newspaper("Awsome Newspaper", "2023-12-12", (60 * 335), 3, newspaperPaper, bwPrintingMachine)
+                new Newspaper("Awsome Newspaper", (60 * 335), 3, "2023-12-12", newspaperPaper, bwPrintingMachine, 5.0),
+                new Newspaper("Awsome Newspaper", (60 * 335), 3, "2023-12-12", newspaperPaper, bwPrintingMachine, 5.0),
+                new Newspaper("Awsome Newspaper", (60 * 335), 3, "2023-12-12", newspaperPaper, bwPrintingMachine, 5.0),
+                new Newspaper("Awsome Newspaper", (60 * 335), 3, "2023-12-12", newspaperPaper, bwPrintingMachine, 5.0)
         );
 
         double totalNewspaperRevenue = 0;
@@ -109,18 +108,17 @@ public class Main {
         double totalRevenueAmount = Revenue.calculateRevenue(totalRevenue);
         System.out.println("Total revenue:" + totalRevenueAmount);
 
-
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
 
         //mock total salary calculation
-        System.out.println("Total salary for all the  " + pressOperator1.getType() + " is " + pressOperator1.calculateSalary(totalRevenue));
-        System.out.println("Total salary for all the  " + manager1.getType() + " is " + manager1.calculateSalary(totalRevenue));
+        List<Employee> employees = List.of(pressOperator1, manager1);
+        SalaryCalculation salaryCalculation = new SalaryCalculation();
+        double totalSalary = salaryCalculation.calculateTotalSalary(employees, totalRevenue);
+        System.out.println("Total salary for all employees: " + totalSalary);
 
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
         System.out.println("print report");
         PrintReport printReport = new PrintReport();
         printReport.printReportToFile();
-
-
     }
 }

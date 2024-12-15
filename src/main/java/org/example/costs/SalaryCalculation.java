@@ -6,13 +6,13 @@ import org.example.employees.Employee;
 import java.util.List;
 
 public class SalaryCalculation {
-    public double calculateSalary(Employee employee, List<Edition> editions) {
+    public double calculateTotalSalary(List<Employee> employees, List<Revenue> revenues) {
         double totalSalary = 0;
 
-        for (Edition edition : editions) {
-            totalSalary += edition.calculateCost();
+        for (Employee employee : employees) {
+            totalSalary += employee.calculateSalary(revenues);
         }
-//        System.out.println("Total salary for all the  " + employee.getType() + " is " + totalSalary);
+
         return totalSalary;
     }
 }

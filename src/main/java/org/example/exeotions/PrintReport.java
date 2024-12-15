@@ -20,45 +20,39 @@ public class PrintReport {
         this.costCalculator = new CostCalculator();
     }
 
-//    public void printReportToFile() {
-//        double profitMargin = 5.2;
-//
-//        PrintingMachine colorPrintingMachine = new PrintingMachine(true, 50, 500, 1);
-//        PrintingMachine bwPrintingMachine = new PrintingMachine(false, 30, 300, 2);
-public void printReportToFile() {
-    double profitMargin = 5.2;
+    public void printReportToFile() {
+        double profitMargin = 5.2;
 
-    PrintingMachine colorPrintingMachine = new PrintingMachine(true, 50, 500, 1);
-    PrintingMachine bwPrintingMachine = new PrintingMachine(false, 30, 300, 2);
+        PrintingMachine colorPrintingMachine = new PrintingMachine(true, 50, 500, 1);
+        PrintingMachine bwPrintingMachine = new PrintingMachine(false, 30, 300, 2);
 
-    // Specify the directory path
-    String directoryPath = "Reports/";
+        // Specify the directory path
+        String directoryPath = "Reports/";
 
-    File directory = new File(directoryPath);
-    if (!directory.exists()) {
-        if (directory.mkdirs()) {
-            System.out.println("Directory created: " + directoryPath);
-        } else {
-            System.out.println("Failed to create directory: " + directoryPath);
-            return;
+        File directory = new File(directoryPath);
+        if (!directory.exists()) {
+            if (directory.mkdirs()) {
+                System.out.println("Directory created: " + directoryPath);
+            } else {
+                System.out.println("Failed to create directory: " + directoryPath);
+                return;
+            }
         }
-    }
 
-    // Create the file path
-    String filePath = directoryPath + "report.txt";
+        // Create the file path
+        String filePath = directoryPath + "report.txt";
 
-
-        try (FileWriter fileWriter = new FileWriter("Reports/report.txt")) {
+        try (FileWriter fileWriter = new FileWriter(filePath)) {
             fileWriter.write("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
             fileWriter.write("poster\n");
 
             // mock poster calculation
-            Paper posterPaper = new Paper("plain", 3, 3, true);
+            Paper posterPaper = new Paper("plain", 3, true);
             List<Poster> posters = List.of(
-                    new Poster("Awesome Poster", 8899, 3, "2023-12-12", posterPaper, colorPrintingMachine),
-                    new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine),
-                    new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine),
-                    new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine)
+                    new Poster("Awesome Poster", 8899, 3, "2023-12-12", posterPaper, colorPrintingMachine, 10.0),
+                    new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine, 10.0),
+                    new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine, 10.0),
+                    new Poster("Awesome Poster", 889, 3, "2023-12-12", posterPaper, colorPrintingMachine, 10.0)
             );
 
             double totalPosterRevenue = 0;
@@ -76,12 +70,12 @@ public void printReportToFile() {
             fileWriter.write("book\n");
 
             // mock book calculation
-            Paper bookPaper = new Paper("glossy", 2, 278, true);
+            Paper bookPaper = new Paper("glossy", 2, true);
             List<Book> books = List.of(
-                    new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine),
-                    new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine),
-                    new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine),
-                    new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine)
+                    new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine, 15.0),
+                    new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine, 15.0),
+                    new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine, 15.0),
+                    new Book("Awesome Book", "steff curry", 7077, 5, bookPaper, colorPrintingMachine, 15.0)
             );
 
             double totalBookRevenue = 0;
@@ -99,12 +93,12 @@ public void printReportToFile() {
             fileWriter.write("newspaper\n");
 
             // mock newspaper calculation
-            Paper newspaperPaper = new Paper("newspaper", 2, 3, true);
+            Paper newspaperPaper = new Paper("newspaper", 2, true);
             List<Newspaper> newspapers = List.of(
-                    new Newspaper("Awsome Newspaper", "2023-12-12", (60 * 335), 3, newspaperPaper, bwPrintingMachine),
-                    new Newspaper("Awsome Newspaper", "2023-12-12", (60 * 335), 3, newspaperPaper, bwPrintingMachine),
-                    new Newspaper("Awsome Newspaper", "2023-12-12", (60 * 335), 3, newspaperPaper, bwPrintingMachine),
-                    new Newspaper("Awsome Newspaper", "2023-12-12", (60 * 335), 3, newspaperPaper, bwPrintingMachine)
+                    new Newspaper("Awsome Newspaper", (60 * 335), 3, "2023-12-12", newspaperPaper, bwPrintingMachine, 5.0),
+                    new Newspaper("Awsome Newspaper", (60 * 335), 3, "2023-12-12", newspaperPaper, bwPrintingMachine, 5.0),
+                    new Newspaper("Awsome Newspaper", (60 * 335), 3, "2023-12-12", newspaperPaper, bwPrintingMachine, 5.0),
+                    new Newspaper("Awsome Newspaper", (60 * 335), 3, "2023-12-12", newspaperPaper, bwPrintingMachine, 5.0)
             );
 
             double totalNewspaperRevenue = 0;
