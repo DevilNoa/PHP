@@ -20,8 +20,8 @@ public class PrintingMachine {
         this.isColorPrinting = isColorPrinting;
         this.maxPagesPerMinute = maxPagesPerMinute;
         this.printingPrice = printingPrice;
-        this.remainingSheets = 0; // Initialize remainingSheets to 0
-        this.totalPapersUsed = 0; // Initialize totalPapersUsed to 0
+        this.remainingSheets = 0;
+        this.totalPapersUsed = 0;
         this.printedPublications = new ArrayList<>();
     }
 
@@ -83,7 +83,7 @@ public class PrintingMachine {
             throw new PrintingException("The machine is not configured for color printing.");
         }
 
-        int sheetsNeeded = (int) Math.ceil(numberOfPages / 2.0); // Assuming 2 pages per sheet
+        int sheetsNeeded = (int) Math.ceil(numberOfPages / 2.0);
         if (sheetsNeeded > remainingSheets) {
             throw new PrintingException("Not enough paper to print the document.");
         }
