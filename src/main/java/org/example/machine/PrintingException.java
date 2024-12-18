@@ -1,4 +1,4 @@
-package org.example.exeotions;
+package org.example.machine;
 
 public class PrintingException extends Exception {
     public PrintingException(String message) {

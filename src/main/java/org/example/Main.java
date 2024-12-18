@@ -9,7 +9,9 @@ import org.example.editions.Poster;
 import org.example.employees.Employee;
 import org.example.employees.Manager;
 import org.example.employees.PressOperator;
-import org.example.exeotions.PrintReport;
+import org.example.report.MachineReport;
+import org.example.report.PrintReport;
+import org.example.machine.PrintingException;
 import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
 
@@ -17,7 +19,7 @@ import java.io.IOException;
 import java.util.List;
 
 public class Main {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, PrintingException {
         double profitMargin = 5.2;
 
         PressOperator pressOperator1 = new PressOperator("Press Operator", 1000);
@@ -25,8 +27,21 @@ public class Main {
 
         CostCalculator costCalculator = new CostCalculator();
 
-        PrintingMachine colorPrintingMachine = new PrintingMachine(true, 50, 500, 1);
-        PrintingMachine bwPrintingMachine = new PrintingMachine(false, 30, 300, 2);
+        PrintingMachine colorPrintingMachine = new PrintingMachine("ColorMachine", true, 50, 1);
+        PrintingMachine bwPrintingMachine = new PrintingMachine("BWMachine", false, 30, 2);
+
+        // Set maxPaperLoad and remainingSheets
+        colorPrintingMachine.setMaxPaperLoad(2000000000);
+        bwPrintingMachine.setMaxPaperLoad(2000000000);
+
+        List<PrintingMachine> printingMachines = List.of(colorPrintingMachine, bwPrintingMachine);
+
+        // Add paper
+        Paper colorPaper = new Paper("Color", 3, true);
+        Paper bwPaper = new Paper("plain", 3, false);
+
+        colorPrintingMachine.loadPaper(colorPaper, 2000000000);
+        bwPrintingMachine.loadPaper(bwPaper, 2000000000);
 
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
 
@@ -48,6 +63,7 @@ public class Main {
             Revenue posterRevenue = new Revenue(posterCost * (profitMargin / 100), "poster");
             totalPosterCost += posterCost;
             totalPosterRevenue += posterRevenue.getAmount();
+            colorPrintingMachine.printDocument(poster.getTitle(), poster.getNumberOfPages(), colorPrintingMachine.isColorPrinting());
         }
 
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
@@ -71,6 +87,7 @@ public class Main {
             Revenue bookRevenue = new Revenue(bookCost * (profitMargin / 100), "book");
             totalBookCost += bookCost;
             totalBookRevenue += bookRevenue.getAmount();
+            colorPrintingMachine.printDocument(book.getTitle(), book.getNumberOfPages(), colorPrintingMachine.isColorPrinting());
         }
 
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
@@ -94,6 +111,7 @@ public class Main {
             Revenue newspaperRevenue = new Revenue(newspaperCost * (profitMargin / 100), "newspaper");
             totalNewspaperCost += newspaperCost;
             totalNewspaperRevenue += newspaperRevenue.getAmount();
+            bwPrintingMachine.printDocument(newspaper.getTitle(), newspaper.getNumberOfPages(), bwPrintingMachine.isColorPrinting());
         }
         System.out.println("Total newspaper cost:" + totalNewspaperCost);
         System.out.println("Total newspaper revenue:" + totalNewspaperRevenue);
@@ -120,5 +138,12 @@ public class Main {
         System.out.println("print report");
         PrintReport printReport = new PrintReport();
         printReport.printReportToFile();
+
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        System.out.println("record printed publications for each machine");
+        MachineReport machineReport = new MachineReport();
+        for (PrintingMachine machine : printingMachines) {
+            machineReport.recordPrintedPublications(machine);
+        }
     }
 }

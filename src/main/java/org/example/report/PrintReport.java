@@ -1,4 +1,4 @@
-package org.example.exeotions;
+package org.example.report;
 
 import org.example.costs.CostCalculator;
 import org.example.costs.Revenue;
@@ -23,9 +23,8 @@ public class PrintReport {
     public void printReportToFile() {
         double profitMargin = 5.2;
 
-        PrintingMachine colorPrintingMachine = new PrintingMachine(true, 50, 500, 1);
-        PrintingMachine bwPrintingMachine = new PrintingMachine(false, 30, 300, 2);
-
+        PrintingMachine colorPrintingMachine = new PrintingMachine("ColorMachine", true, 50, 1);
+        PrintingMachine bwPrintingMachine = new PrintingMachine("BWMachine", false, 30, 2);
         // Specify the directory path
         String directoryPath = "Reports/";
 
