@@ -1,0 +1,152 @@
+{
+  "settings": {
+    "profitMargin": 5.2
+  },
+  "printingMachines": [
+    {
+      "name": "Color Machine",
+      "isColor": true,
+      "pagesPerMinute": 500,
+      "printingPrice": 1.0
+    },
+    {
+      "name": "BW Machine",
+      "isColor": false,
+      "pagesPerMinute": 300,
+      "printingPrice": 2.0
+    }
+  ],
+  "papers": [
+    {
+      "type": "plain",
+      "price": 3.0,
+      "isColored": true
+    },
+    {
+      "type": "glossy",
+      "price": 2.0,
+      "isColored": true
+    },
+    {
+      "type": "newspaper",
+      "price": 2.0,
+      "isColored": true
+    }
+  ],
+  "publications": {
+    "posters": [
+      {
+        "title": "Awesome Poster",
+        "pages": 8899,
+        "size": 3,
+        "date": "2023-12-12",
+        "paperIndex": 0,
+        "machineIndex": 0,
+        "discount": 10.0
+      },
+      {
+        "title": "Awesome Poster",
+        "pages": 889,
+        "size": 3,
+        "date": "2023-12-12",
+        "paperIndex": 0,
+        "machineIndex": 0,
+        "discount": 10.0
+      },
+      {
+        "title": "Awesome Poster",
+        "pages": 889,
+        "size": 3,
+        "date": "2023-12-12",
+        "paperIndex": 0,
+        "machineIndex": 0,
+        "discount": 10.0
+      },
+      {
+        "title": "Awesome Poster",
+        "pages": 889,
+        "size": 3,
+        "date": "2023-12-12",
+        "paperIndex": 0,
+        "machineIndex": 0,
+        "discount": 10.0
+      }
+    ],
+    "books": [
+      {
+        "title": "Awesome Book",
+        "author": "steff curry",
+        "pages": 7077,
+        "size": 5,
+        "paperIndex": 1,
+        "machineIndex": 0,
+        "discount": 15.0
+      },
+      {
+        "title": "Awesome Book",
+        "author": "steff curry",
+        "pages": 7077,
+        "size": 5,
+        "paperIndex": 1,
+        "machineIndex": 0,
+        "discount": 15.0
+      },
+      {
+        "title": "Awesome Book",
+        "author": "steff curry",
+        "pages": 7077,
+        "size": 5,
+        "paperIndex": 1,
+        "machineIndex": 0,
+        "discount": 15.0
+      },
+      {
+        "title": "Awesome Book",
+        "author": "steff curry",
+        "pages": 7077,
+        "size": 5,
+        "paperIndex": 1,
+        "machineIndex": 0,
+        "discount": 15.0
+      }
+    ],
+    "newspapers": [
+      {
+        "title": "Awesome Newspaper",
+        "pages": 20100,
+        "size": 3,
+        "date": "2023-12-12",
+        "paperIndex": 2,
+        "machineIndex": 1,
+        "discount": 5.0
+      },
+      {
+        "title": "Awesome Newspaper",
+        "pages": 20100,
+        "size": 3,
+        "date": "2023-12-12",
+        "paperIndex": 2,
+        "machineIndex": 1,
+        "discount": 5.0
+      },
+      {
+        "title": "Awesome Newspaper",
+        "pages": 20100,
+        "size": 3,
+        "date": "2023-12-12",
+        "paperIndex": 2,
+        "machineIndex": 1,
+        "discount": 5.0
+      },
+      {
+        "title": "Awesome Newspaper",
+        "pages": 20100,
+        "size": 3,
+        "date": "2023-12-12",
+        "paperIndex": 2,
+        "machineIndex": 1,
+        "discount": 5.0
+      }
+    ]
+  }
+}
