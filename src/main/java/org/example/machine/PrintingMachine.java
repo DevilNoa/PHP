@@ -1,12 +1,13 @@
 package org.example.machine;
 
+import org.example.exceptions.PrintingException;
 import org.example.paper.Paper;
-
-import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
 
 public class PrintingMachine {
     private String name;
+    private int maxSheets;
     private boolean isColorPrinting;
     private int maxPagesPerMinute;
     private int maxPaperLoad;
