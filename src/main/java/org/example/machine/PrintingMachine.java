@@ -1,99 +1,95 @@
 package org.example.machine;
 
+import org.example.editions.Edition;
 import org.example.exceptions.PrintingException;
-import org.example.paper.Paper;
-import java.util.List;
+
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class PrintingMachine {
-    private String name;
-    private int maxSheets;
-    private boolean isColorPrinting;
-    private int maxPagesPerMinute;
-    private int maxPaperLoad;
-    private double printingPrice;
+    private final String name;
+    private final boolean colorPrinting;
+    private final int pagesPerMinute;
+    private final int maxPaperLoad;
+    private final double printingPrice;
     private int remainingSheets;
-    private int totalPapersUsed;
-    private List<PrintedPublication> printedPublications;
+    private int totalLoadedSheets;
+    private int totalPrintedSheets;
+    private final List<PrintedPublication> printedPublications = new ArrayList<>();
 
-    public PrintingMachine(String name, boolean isColorPrinting, int maxPagesPerMinute, double printingPrice) {
-        this.name = name;
-        this.isColorPrinting = isColorPrinting;
-        this.maxPagesPerMinute = maxPagesPerMinute;
-        this.printingPrice = printingPrice;
-        this.remainingSheets = 0;
-        this.totalPapersUsed = 0;
-        this.printedPublications = new ArrayList<>();
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public boolean isColorPrinting() {
-        return isColorPrinting;
-    }
-
-    public int getMaxPagesPerMinute() {
-        return maxPagesPerMinute;
-    }
-
-    public int getMaxPaperLoad() {
-        return maxPaperLoad;
-    }
-
-    public void setMaxPaperLoad(int maxPaperLoad) {
-        this.maxPaperLoad = maxPaperLoad;
-    }
-
-    public double getPrintingPrice() {
-        return printingPrice;
-    }
-
-    public int getTotalPapersUsed() {
-        return totalPapersUsed;
-    }
-
-    public int getRemainingSheets() {
-        return remainingSheets;
-    }
-
-    public List<PrintedPublication> getPrintedPublications() {
-        return printedPublications;
-    }
-
-    public void loadPaper(Paper paper, int sheets) throws PrintingException {
-        if (sheets <= 0 || sheets > maxPaperLoad - remainingSheets) {
-            throw new PrintingException("Invalid number of sheets loaded.");
+    public PrintingMachine(String name, boolean colorPrinting, int pagesPerMinute,
+                           int maxPaperLoad, double printingPrice) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Machine name cannot be empty.");
+        }
+        if (pagesPerMinute <= 0 || maxPaperLoad <= 0 || printingPrice < 0) {
+            throw new IllegalArgumentException("Invalid machine configuration.");
         }
 
-        if (isColorPrinting && !paper.getType().equalsIgnoreCase("Color")) {
-            throw new PrintingException("The machine is configured for color printing. Use color paper.");
+        this.name = name;
+        this.colorPrinting = colorPrinting;
+        this.pagesPerMinute = pagesPerMinute;
+        this.maxPaperLoad = maxPaperLoad;
+        this.printingPrice = printingPrice;
+    }
+
+    public String getName() { return name; }
+    public boolean isColorPrinting() { return colorPrinting; }
+    public int getMaxPagesPerMinute() { return pagesPerMinute; }
+    public int getMaxPaperLoad() { return maxPaperLoad; }
+    public double getPrintingPrice() { return printingPrice; }
+    public int getRemainingSheets() { return remainingSheets; }
+    public int getTotalLoadedSheets() { return totalLoadedSheets; }
+    public int getTotalPrintedSheets() { return totalPrintedSheets; }
+    public List<PrintedPublication> getPrintedPublications() {
+        return Collections.unmodifiableList(printedPublications);
+    }
+
+    public void loadPaper(int sheets) throws PrintingException {
+        if (sheets <= 0) {
+            throw new PrintingException("The number of sheets to load must be positive.");
+        }
+        if (remainingSheets + sheets > maxPaperLoad) {
+            throw new PrintingException("Loading this paper would exceed the machine capacity.");
         }
 
         remainingSheets += sheets;
-        totalPapersUsed += sheets;
+        totalLoadedSheets += sheets;
     }
 
-    public void printDocument(String publicationTitle, int numberOfPages, boolean isColorPublication) throws PrintingException {
-        if (numberOfPages <= 0) {
-            throw new PrintingException("Invalid number of pages to print.");
+    public void printEdition(Edition edition) throws PrintingException {
+        if (edition == null) {
+            throw new PrintingException("An edition is required for printing.");
+        }
+        if (edition.getPrintingMachine() != this) {
+            throw new PrintingException("The edition is assigned to a different printing machine.");
+        }
+        if (edition.isColorPrinting() && !colorPrinting) {
+            throw new PrintingException("This machine cannot print a color edition.");
         }
 
-        if (isColorPublication && !isColorPrinting) {
-            throw new PrintingException("The machine is not configured for color printing.");
-        }
-
-        int sheetsNeeded = (int) Math.ceil(numberOfPages / 2.0);
+        int sheetsNeeded = sheetsNeededFor(edition);
         if (sheetsNeeded > remainingSheets) {
-            throw new PrintingException("Not enough paper to print the document.");
+            throw new PrintingException("Not enough loaded paper to print the complete edition.");
         }
 
         remainingSheets -= sheetsNeeded;
-        printedPublications.add(new PrintedPublication(publicationTitle, numberOfPages));
+        totalPrintedSheets += sheetsNeeded;
+        printedPublications.add(new PrintedPublication(
+                edition.getTitle(), edition.getNumberOfPages(), edition.getCopies()));
     }
 
-    public void refillPaper() {
-        remainingSheets = maxPaperLoad;
+    public int getTotalPrintedPages() {
+        return printedPublications.stream().mapToInt(PrintedPublication::getTotalPages).sum();
+    }
+
+    public double calculatePrintingMinutes(Edition edition) {
+        return (double) edition.getNumberOfPages() * edition.getCopies() / pagesPerMinute;
+    }
+
+    private int sheetsNeededFor(Edition edition) {
+        int sheetsPerCopy = (int) Math.ceil(edition.getNumberOfPages() / 2.0);
+        return sheetsPerCopy * edition.getCopies();
     }
 }

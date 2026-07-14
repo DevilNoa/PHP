@@ -7,145 +7,80 @@
       "name": "Color Machine",
       "isColor": true,
       "pagesPerMinute": 500,
+      "maxPaperLoad": 70000,
+      "initialSheets": 65000,
       "printingPrice": 1.0
     },
     {
       "name": "BW Machine",
       "isColor": false,
       "pagesPerMinute": 300,
+      "maxPaperLoad": 40000,
+      "initialSheets": 40000,
       "printingPrice": 2.0
     }
   ],
   "papers": [
     {
       "type": "plain",
-      "price": 3.0,
-      "isColored": true
+      "basePriceA5": 0.05,
+      "sizeIncreasePercentage": 20.0
     },
     {
       "type": "glossy",
-      "price": 2.0,
-      "isColored": true
+      "basePriceA5": 0.12,
+      "sizeIncreasePercentage": 25.0
     },
     {
       "type": "newspaper",
-      "price": 2.0,
-      "isColored": true
+      "basePriceA5": 0.03,
+      "sizeIncreasePercentage": 20.0
     }
   ],
   "publications": {
     "posters": [
       {
-        "title": "Awesome Poster",
-        "pages": 8899,
+        "title": "Summer Festival Poster",
+        "pages": 1,
         "size": 3,
-        "date": "2023-12-12",
+        "date": "2026-07-20",
         "paperIndex": 0,
         "machineIndex": 0,
-        "discount": 10.0
-      },
-      {
-        "title": "Awesome Poster",
-        "pages": 889,
-        "size": 3,
-        "date": "2023-12-12",
-        "paperIndex": 0,
-        "machineIndex": 0,
-        "discount": 10.0
-      },
-      {
-        "title": "Awesome Poster",
-        "pages": 889,
-        "size": 3,
-        "date": "2023-12-12",
-        "paperIndex": 0,
-        "machineIndex": 0,
-        "discount": 10.0
-      },
-      {
-        "title": "Awesome Poster",
-        "pages": 889,
-        "size": 3,
-        "date": "2023-12-12",
-        "paperIndex": 0,
-        "machineIndex": 0,
-        "discount": 10.0
+        "copies": 1200,
+        "pricePerCopy": 2.50,
+        "discountThreshold": 1000,
+        "discountPercentage": 10.0,
+        "colorPrinting": true
       }
     ],
     "books": [
       {
-        "title": "Awesome Book",
-        "author": "steff curry",
-        "pages": 7077,
+        "title": "Java Fundamentals",
+        "author": "Sample Author",
+        "pages": 240,
         "size": 5,
         "paperIndex": 1,
         "machineIndex": 0,
-        "discount": 15.0
-      },
-      {
-        "title": "Awesome Book",
-        "author": "steff curry",
-        "pages": 7077,
-        "size": 5,
-        "paperIndex": 1,
-        "machineIndex": 0,
-        "discount": 15.0
-      },
-      {
-        "title": "Awesome Book",
-        "author": "steff curry",
-        "pages": 7077,
-        "size": 5,
-        "paperIndex": 1,
-        "machineIndex": 0,
-        "discount": 15.0
-      },
-      {
-        "title": "Awesome Book",
-        "author": "steff curry",
-        "pages": 7077,
-        "size": 5,
-        "paperIndex": 1,
-        "machineIndex": 0,
-        "discount": 15.0
+        "copies": 500,
+        "pricePerCopy": 15.0,
+        "discountThreshold": 1000,
+        "discountPercentage": 8.0,
+        "colorPrinting": true
       }
     ],
     "newspapers": [
       {
-        "title": "Awesome Newspaper",
-        "pages": 20100,
+        "title": "Daily News",
+        "pages": 24,
         "size": 3,
-        "date": "2023-12-12",
+        "date": "2026-07-14",
         "paperIndex": 2,
         "machineIndex": 1,
-        "discount": 5.0
-      },
-      {
-        "title": "Awesome Newspaper",
-        "pages": 20100,
-        "size": 3,
-        "date": "2023-12-12",
-        "paperIndex": 2,
-        "machineIndex": 1,
-        "discount": 5.0
-      },
-      {
-        "title": "Awesome Newspaper",
-        "pages": 20100,
-        "size": 3,
-        "date": "2023-12-12",
-        "paperIndex": 2,
-        "machineIndex": 1,
-        "discount": 5.0
-      },
-      {
-        "title": "Awesome Newspaper",
-        "pages": 20100,
-        "size": 3,
-        "date": "2023-12-12",
-        "paperIndex": 2,
-        "machineIndex": 1,
-        "discount": 5.0
+        "copies": 3000,
+        "pricePerCopy": 1.0,
+        "discountThreshold": 2000,
+        "discountPercentage": 5.0,
+        "colorPrinting": false
       }
     ]
   }

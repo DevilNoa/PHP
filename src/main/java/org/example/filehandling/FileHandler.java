@@ -7,8 +7,10 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.example.costs.CostCalculator;
 import org.example.costs.Revenue;
 import org.example.editions.Book;
+import org.example.editions.Edition;
 import org.example.editions.Newspaper;
 import org.example.editions.Poster;
+import org.example.exceptions.PrintingException;
 import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
 
@@ -26,13 +28,10 @@ public class FileHandler {
     private final ObjectMapper objectMapper;
     private final CostCalculator costCalculator;
     private static final String REPORTS_DIR = "Reports/";
-    private static final String IMPORTS_DIR = "import/";
 
     public FileHandler() {
         this.objectMapper = new ObjectMapper();
         this.costCalculator = new CostCalculator();
-        ensureDirectoryExists(REPORTS_DIR);
-        ensureDirectoryExists(IMPORTS_DIR);
     }
 
     private void ensureDirectoryExists(String dirPath) {
@@ -59,9 +58,18 @@ public class FileHandler {
             String name = machineNode.path("name").asText();
             boolean isColor = machineNode.path("isColor").asBoolean();
             int pagesPerMinute = machineNode.path("pagesPerMinute").asInt();
+            int maxPaperLoad = machineNode.path("maxPaperLoad").asInt();
+            int initialSheets = machineNode.path("initialSheets").asInt();
             double printingPrice = machineNode.path("printingPrice").asDouble();
 
-            printingMachines.add(new PrintingMachine(name, isColor, pagesPerMinute, printingPrice));
+            PrintingMachine machine = new PrintingMachine(
+                    name, isColor, pagesPerMinute, maxPaperLoad, printingPrice);
+            try {
+                machine.loadPaper(initialSheets);
+            } catch (PrintingException e) {
+                throw new IOException("Invalid initial paper load for machine: " + name, e);
+            }
+            printingMachines.add(machine);
         }
 
         // Extract papers
@@ -69,11 +77,10 @@ public class FileHandler {
         JsonNode papersNode = rootNode.path("papers");
         for (JsonNode paperNode : papersNode) {
             String type = paperNode.path("type").asText();
-            double priceDouble = paperNode.path("price").asDouble();
-            int price = (int)priceDouble; // Convert double to int
-            boolean isColored = paperNode.path("isColored").asBoolean();
+            double basePriceA5 = paperNode.path("basePriceA5").asDouble();
+            double sizeIncreasePercentage = paperNode.path("sizeIncreasePercentage").asDouble();
 
-            papers.add(new Paper(type, price, isColored));
+            papers.add(new Paper(type, basePriceA5, sizeIncreasePercentage));
         }
 
         // Extract posters
@@ -86,10 +93,15 @@ public class FileHandler {
             String date = posterNode.path("date").asText();
             int paperIndex = posterNode.path("paperIndex").asInt();
             int machineIndex = posterNode.path("machineIndex").asInt();
-            double discount = posterNode.path("discount").asDouble();
+            int copies = posterNode.path("copies").asInt();
+            double pricePerCopy = posterNode.path("pricePerCopy").asDouble();
+            int discountThreshold = posterNode.path("discountThreshold").asInt();
+            double discountPercentage = posterNode.path("discountPercentage").asDouble();
+            boolean colorPrinting = posterNode.path("colorPrinting").asBoolean();
 
             posters.add(new Poster(title, pages, size, date,
-                    papers.get(paperIndex), printingMachines.get(machineIndex), discount));
+                    papers.get(paperIndex), printingMachines.get(machineIndex), copies, pricePerCopy,
+                    discountThreshold, discountPercentage, colorPrinting));
         }
 
         // Extract books
@@ -102,10 +114,15 @@ public class FileHandler {
             int size = bookNode.path("size").asInt();
             int paperIndex = bookNode.path("paperIndex").asInt();
             int machineIndex = bookNode.path("machineIndex").asInt();
-            double discount = bookNode.path("discount").asDouble();
+            int copies = bookNode.path("copies").asInt();
+            double pricePerCopy = bookNode.path("pricePerCopy").asDouble();
+            int discountThreshold = bookNode.path("discountThreshold").asInt();
+            double discountPercentage = bookNode.path("discountPercentage").asDouble();
+            boolean colorPrinting = bookNode.path("colorPrinting").asBoolean();
 
             books.add(new Book(title, author, pages, size,
-                    papers.get(paperIndex), printingMachines.get(machineIndex), discount));
+                    papers.get(paperIndex), printingMachines.get(machineIndex), copies, pricePerCopy,
+                    discountThreshold, discountPercentage, colorPrinting));
         }
 
         // Extract newspapers
@@ -118,16 +135,34 @@ public class FileHandler {
             String date = newspaperNode.path("date").asText();
             int paperIndex = newspaperNode.path("paperIndex").asInt();
             int machineIndex = newspaperNode.path("machineIndex").asInt();
-            double discount = newspaperNode.path("discount").asDouble();
+            int copies = newspaperNode.path("copies").asInt();
+            double pricePerCopy = newspaperNode.path("pricePerCopy").asDouble();
+            int discountThreshold = newspaperNode.path("discountThreshold").asInt();
+            double discountPercentage = newspaperNode.path("discountPercentage").asDouble();
+            boolean colorPrinting = newspaperNode.path("colorPrinting").asBoolean();
 
             newspapers.add(new Newspaper(title, pages, size, date,
-                    papers.get(paperIndex), printingMachines.get(machineIndex), discount));
+                    papers.get(paperIndex), printingMachines.get(machineIndex), copies, pricePerCopy,
+                    discountThreshold, discountPercentage, colorPrinting));
         }
 
         return new PrintingJobConfiguration(profitMargin, printingMachines, papers, posters, books, newspapers);
     }
 
+    public void processPrinting(PrintingJobConfiguration configuration) throws PrintingException {
+        printEditions(configuration.getPosters());
+        printEditions(configuration.getBooks());
+        printEditions(configuration.getNewspapers());
+    }
+
+    private void printEditions(List<? extends Edition> editions) throws PrintingException {
+        for (Edition edition : editions) {
+            edition.getPrintingMachine().printEdition(edition);
+        }
+    }
+
     public void writeReportToJson(PrintingJobConfiguration config) throws IOException {
+        ensureDirectoryExists(REPORTS_DIR);
         ObjectNode reportNode = objectMapper.createObjectNode();
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         reportNode.put("generatedAt", dateFormat.format(new Date()));
@@ -139,12 +174,13 @@ public class FileHandler {
         ArrayNode postersArray = reportNode.putArray("posters");
         for (Poster poster : config.getPosters()) {
             double posterCost = costCalculator.calculatePosterCost(poster);
-            double posterRevenueAmount = posterCost * (config.getProfitMargin() / 100);
+            double posterRevenueAmount = poster.calculateRevenue();
             totalPosterCost += posterCost;
             totalPosterRevenue += posterRevenueAmount;
 
             ObjectNode posterNode = postersArray.addObject();
             posterNode.put("title", poster.getTitle());
+            posterNode.put("copies", poster.getCopies());
             posterNode.put("cost", posterCost);
             posterNode.put("revenue", posterRevenueAmount);
         }
@@ -155,13 +191,14 @@ public class FileHandler {
         ArrayNode booksArray = reportNode.putArray("books");
         for (Book book : config.getBooks()) {
             double bookCost = costCalculator.calculateBookCost(book);
-            double bookRevenueAmount = bookCost * (config.getProfitMargin() / 100);
+            double bookRevenueAmount = book.calculateRevenue();
             totalBookCost += bookCost;
             totalBookRevenue += bookRevenueAmount;
 
             ObjectNode bookNode = booksArray.addObject();
             bookNode.put("title", book.getTitle());
             bookNode.put("author", book.getAuthor());
+            bookNode.put("copies", book.getCopies());
             bookNode.put("cost", bookCost);
             bookNode.put("revenue", bookRevenueAmount);
         }
@@ -172,12 +209,13 @@ public class FileHandler {
         ArrayNode newspapersArray = reportNode.putArray("newspapers");
         for (Newspaper newspaper : config.getNewspapers()) {
             double newspaperCost = costCalculator.calculateNewspaperCost(newspaper);
-            double newspaperRevenueAmount = newspaperCost * (config.getProfitMargin() / 100);
+            double newspaperRevenueAmount = newspaper.calculateRevenue();
             totalNewspaperCost += newspaperCost;
             totalNewspaperRevenue += newspaperRevenueAmount;
 
             ObjectNode newspaperNode = newspapersArray.addObject();
             newspaperNode.put("title", newspaper.getTitle());
+            newspaperNode.put("copies", newspaper.getCopies());
             newspaperNode.put("cost", newspaperCost);
             newspaperNode.put("revenue", newspaperRevenueAmount);
         }

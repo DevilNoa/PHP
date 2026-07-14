@@ -40,15 +40,17 @@ public class MachineReport {
         }
 
         for (PrintedPublication publication : printingMachine.getPrintedPublications()) {
-            totalPrintedPages += publication.getPagesPrinted();
-            totalPrintedPublications++;
+            totalPrintedPages += publication.getTotalPages();
+            totalPrintedPublications += publication.getCopies();
         }
 
         try (FileWriter fileWriter = new FileWriter(filePath)) {
             fileWriter.write("Total Printed Pages: " + totalPrintedPages + "\n");
             fileWriter.write("Total Printed Publications: " + totalPrintedPublications + "\n");
             for (PrintedPublication publication : printingMachine.getPrintedPublications()) {
-                fileWriter.write("Publication: " + publication.getTitle() + ", Pages: " + publication.getPagesPrinted() + "\n");
+                fileWriter.write("Publication: " + publication.getTitle()
+                        + ", Copies: " + publication.getCopies()
+                        + ", Total pages: " + publication.getTotalPages() + "\n");
             }
         } catch (IOException e) {
             e.printStackTrace();

@@ -1,37 +1,20 @@
 package org.example.editions;
 
-import org.example.discount.Discountable;
 import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
 
-public class Book extends Edition implements Discountable {
+public class Book extends Edition {
     private final String author;
-    private final PrintingMachine printingMachine;
-    private final double discount;
 
-    public Book(String title, String author, int numberOfPages, int sizeOfPages, Paper paper, PrintingMachine printingMachine, double discount) {
-        super(title, numberOfPages, sizeOfPages, paper);
+    public Book(String title, String author, int numberOfPages, int paperSize, Paper paper,
+                PrintingMachine printingMachine, int copies, double pricePerCopy,
+                int discountThreshold, double discountPercentage, boolean colorPrinting) {
+        super(title, numberOfPages, paperSize, paper, printingMachine, copies, pricePerCopy,
+                discountThreshold, discountPercentage, colorPrinting);
         this.author = author;
-        this.printingMachine = printingMachine;
-        this.discount = discount;
     }
 
     public String getAuthor() {
         return author;
     }
-
-    public PrintingMachine getPrintingMachine() {
-        return printingMachine;
-    }
-
-    @Override
-    public double getDiscount() {
-        return discount;
-    }
-
-    @Override
-    public double calculateCost() {
-        return 0; // Implement the cost calculation logic here
-    }
 }
-

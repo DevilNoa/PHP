@@ -1,5 +1,11 @@
 package org.example.discount;
 
 public interface Discountable {
-    double getDiscount();
+    int getCopies();
+
+    double getPricePerCopy();
+
+    int getDiscountThreshold();
+
+    double getDiscountPercentage();
 }
