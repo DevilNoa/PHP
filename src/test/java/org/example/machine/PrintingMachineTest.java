@@ -3,6 +3,7 @@ package org.example.machine;
 import org.example.editions.Book;
 import org.example.exceptions.PrintingException;
 import org.example.paper.Paper;
+import org.example.paper.PaperSize;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -43,7 +44,7 @@ class PrintingMachineTest {
     }
 
     private Book createBook(PrintingMachine machine, boolean colorPrinting, int pages, int copies) {
-        return new Book("Test book", "Author", pages, 5,
+        return new Book("Test book", "Author", pages, PaperSize.A5,
                 new Paper("plain", 0.05, 20), machine,
                 copies, 10, 100, 10, colorPrinting);
     }

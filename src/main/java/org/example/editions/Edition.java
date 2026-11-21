@@ -5,11 +5,12 @@ import org.example.discount.DiscountCalculator;
 import org.example.discount.Discountable;
 import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
+import org.example.paper.PaperSize;
 
 public abstract class Edition implements Discountable {
     private String title;
     private int numberOfPages;
-    private int paperSize;
+    private PaperSize paperSize;
     private final Paper paper;
     private final PrintingMachine printingMachine;
     private final int copies;
@@ -18,7 +19,7 @@ public abstract class Edition implements Discountable {
     private final double discountPercentage;
     private final boolean colorPrinting;
 
-    protected Edition(String title, int numberOfPages, int paperSize, Paper paper,
+    protected Edition(String title, int numberOfPages, PaperSize paperSize, Paper paper,
                       PrintingMachine printingMachine, int copies, double pricePerCopy,
                       int discountThreshold, double discountPercentage, boolean colorPrinting) {
         if (title == null || title.isBlank()) {
@@ -27,8 +28,8 @@ public abstract class Edition implements Discountable {
         if (numberOfPages <= 0) {
             throw new IllegalArgumentException("Number of pages must be positive.");
         }
-        if (paperSize < 1 || paperSize > 5) {
-            throw new IllegalArgumentException("Paper size must be between A1 and A5.");
+        if (paperSize == null) {
+            throw new IllegalArgumentException("Paper size is required.");
         }
         if (paper == null || printingMachine == null) {
             throw new IllegalArgumentException("Paper and printing machine are required.");
@@ -56,8 +57,8 @@ public abstract class Edition implements Discountable {
     public void setTitle(String title) { this.title = title; }
     public int getNumberOfPages() { return numberOfPages; }
     public void setNumberOfPages(int numberOfPages) { this.numberOfPages = numberOfPages; }
-    public int getPaperSize() { return paperSize; }
-    public void setPaperSize(int paperSize) { this.paperSize = paperSize; }
+    public PaperSize getPaperSize() { return paperSize; }
+    public void setPaperSize(PaperSize paperSize) { this.paperSize = paperSize; }
     public Paper getPaper() { return paper; }
     public PrintingMachine getPrintingMachine() { return printingMachine; }
     @Override public int getCopies() { return copies; }

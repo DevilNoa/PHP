@@ -42,7 +42,7 @@
       {
         "title": "Summer Festival Poster",
         "pages": 1,
-        "size": 3,
+        "size": "A3",
         "date": "2026-07-20",
         "paperIndex": 0,
         "machineIndex": 0,
@@ -58,7 +58,7 @@
         "title": "Java Fundamentals",
         "author": "Sample Author",
         "pages": 240,
-        "size": 5,
+        "size": "A5",
         "paperIndex": 1,
         "machineIndex": 0,
         "copies": 500,
@@ -72,7 +72,7 @@
       {
         "title": "Daily News",
         "pages": 24,
-        "size": 3,
+        "size": "A3",
         "date": "2026-07-14",
         "paperIndex": 2,
         "machineIndex": 1,

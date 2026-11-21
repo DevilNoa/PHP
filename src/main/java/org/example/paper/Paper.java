@@ -33,13 +33,14 @@ public class Paper {
         return sizeIncreasePercentage;
     }
 
-    public double calculatePrice(int paperSize) {
-        if (paperSize < 1 || paperSize > 5) {
-            throw new IllegalArgumentException("Paper size must be between A1 and A5.");
+    public double calculatePrice(PaperSize paperSize) {
+        if (paperSize == null) {
+            throw new IllegalArgumentException("Paper size is required.");
         }
 
-        int increasesFromA5 = 5 - paperSize;
-        double multiplier = Math.pow(1 + sizeIncreasePercentage / 100, increasesFromA5);
+        double multiplier = Math.pow(
+                1 + sizeIncreasePercentage / 100,
+                paperSize.getIncreasesFromA5());
         return basePriceA5 * multiplier;
     }
 }

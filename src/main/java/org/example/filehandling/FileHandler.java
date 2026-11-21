@@ -13,6 +13,7 @@ import org.example.editions.Poster;
 import org.example.exceptions.PrintingException;
 import org.example.machine.PrintingMachine;
 import org.example.paper.Paper;
+import org.example.paper.PaperSize;
 
 import java.io.File;
 import java.io.IOException;
@@ -89,7 +90,7 @@ public class FileHandler {
         for (JsonNode posterNode : postersNode) {
             String title = posterNode.path("title").asText();
             int pages = posterNode.path("pages").asInt();
-            int size = posterNode.path("size").asInt();
+            PaperSize size = readPaperSize(posterNode.path("size").asText());
             String date = posterNode.path("date").asText();
             int paperIndex = posterNode.path("paperIndex").asInt();
             int machineIndex = posterNode.path("machineIndex").asInt();
@@ -111,7 +112,7 @@ public class FileHandler {
             String title = bookNode.path("title").asText();
             String author = bookNode.path("author").asText();
             int pages = bookNode.path("pages").asInt();
-            int size = bookNode.path("size").asInt();
+            PaperSize size = readPaperSize(bookNode.path("size").asText());
             int paperIndex = bookNode.path("paperIndex").asInt();
             int machineIndex = bookNode.path("machineIndex").asInt();
             int copies = bookNode.path("copies").asInt();
@@ -131,7 +132,7 @@ public class FileHandler {
         for (JsonNode newspaperNode : newspapersNode) {
             String title = newspaperNode.path("title").asText();
             int pages = newspaperNode.path("pages").asInt();
-            int size = newspaperNode.path("size").asInt();
+            PaperSize size = readPaperSize(newspaperNode.path("size").asText());
             String date = newspaperNode.path("date").asText();
             int paperIndex = newspaperNode.path("paperIndex").asInt();
             int machineIndex = newspaperNode.path("machineIndex").asInt();
@@ -147,6 +148,14 @@ public class FileHandler {
         }
 
         return new PrintingJobConfiguration(profitMargin, printingMachines, papers, posters, books, newspapers);
+    }
+
+    private PaperSize readPaperSize(String value) throws IOException {
+        try {
+            return PaperSize.valueOf(value.trim().toUpperCase());
+        } catch (IllegalArgumentException | NullPointerException e) {
+            throw new IOException("Paper size must be one of: A1, A2, A3, A4, A5.", e);
+        }
     }
 
     public void processPrinting(PrintingJobConfiguration configuration) throws PrintingException {
